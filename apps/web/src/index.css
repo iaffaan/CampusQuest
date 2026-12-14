@@ -1,1 +1,4 @@
+@layer theme,base,nes,components,utilities;
 @import 'tailwindcss';
+@import 'nes.css/css/nes.min.css' layer(nes);
+@import './styles/theme.css';

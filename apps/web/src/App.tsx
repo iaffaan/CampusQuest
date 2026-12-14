@@ -42,6 +42,7 @@ function getBrowserPath(fallback?: string): string {
 }
 
 export default function App({ initialPath, initialRole = 'student' }: AppProps) {
+  const [night, setNight] = useState(false);
   const [role, setRole] = useState<UserRole>(initialRole);
   const [pathname, setPathname] = useState<string>(() => getBrowserPath(initialPath));
 
@@ -97,8 +98,10 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div data-theme={night ? 'night' : 'day'} className="world min-h-screen text-ink">
       <Navbar
+        night={night}
+        onToggleTheme={() => setNight(!night)}
         appName={APP_NAME}
         activeTab={activeTab}
         role={role}
@@ -106,7 +109,7 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
         onRoleChange={handleRoleChange}
       />
 
-      <main className="mx-auto max-w-5xl px-4 pt-5 pb-24 sm:px-6 md:pb-10">{renderPage()}</main>
+      <main className="mx-auto max-w-5xl px-4 pt-10 pb-24 sm:px-6 lg:pb-10">{renderPage()}</main>
     </div>
   );
 }

@@ -1,0 +1,140 @@
+:root {
+  --surface: #ecf6e6;
+  --card: #fffdf2;
+  --ink: #1c2543;
+  --muted: #42516a;
+  --edge: #1c2543;
+  --open-green: #116645;
+  --closed-red: #ac2938;
+  --gold-xp: #ffcf53;
+  --sky: #abe5ff;
+  --shadow: #86aeaa;
+}
+[data-theme='night'] {
+  --surface: #10172f;
+  --card: #212d4b;
+  --ink: #fff7da;
+  --muted: #c6d5ef;
+  --edge: #a2b9eb;
+  --open-green: #7ee8ab;
+  --closed-red: #ff9c97;
+  --gold-xp: #ffdf75;
+  --sky: #263768;
+  --shadow: #080d1f;
+}
+@theme inline {
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-edge: var(--edge);
+  --color-open-green: var(--open-green);
+  --color-closed-red: var(--closed-red);
+  --color-gold-xp: var(--gold-xp);
+}
+@layer components {
+  body,
+  .world button {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .world {
+    background:
+      radial-gradient(color-mix(in srgb, var(--edge) 12%, transparent) 1px, transparent 1px) 0 0 /
+        16px 16px,
+      var(--surface);
+  }
+  .world a,
+  .world a:hover {
+    color: inherit;
+    text-decoration: none;
+  }
+  .world .pixel,
+  .world h2,
+  .world h3 {
+    font-family: 'Press Start 2P', monospace;
+    line-height: 1.65;
+  }
+  .world h1 {
+    margin: 0;
+  }
+  .world h2 {
+    font-size: clamp(1rem, 3vw, 1.6rem);
+    margin: 1rem 0;
+  }
+  .world h3 {
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+  .world p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 0.925rem;
+    margin: 0;
+    max-width: 60ch;
+  }
+  .world img {
+    image-rendering: pixelated;
+  }
+  .world .tab {
+    color: var(--muted);
+    font-weight: bold;
+  }
+  .world .tab:is(:hover, [aria-current='page'], [aria-pressed='true']) {
+    background: var(--gold-xp);
+    color: #19223c;
+  }
+  .world :focus-visible {
+    outline: 3px solid var(--open-green);
+    outline-offset: 4px;
+  }
+  .world .nes-btn {
+    border-image: none;
+    border-style: solid;
+    border-color: #19223c;
+    max-width: 100%;
+    font-size: 0.625rem;
+    padding: 0.45rem 0.65rem;
+    overflow-wrap: anywhere;
+  }
+  .world .nes-btn:is(.is-primary, .is-success, .is-error) {
+    color: white;
+  }
+  .world .nes-btn.is-primary {
+    background: #2256ab;
+  }
+  .world .nes-btn.is-success {
+    background: #116645;
+  }
+  .world .nes-btn.is-error {
+    background: #ac2938;
+  }
+  .retro-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    background: var(--card);
+    border-color: var(--edge);
+    box-shadow: 5px 6px var(--shadow);
+    padding: clamp(1rem, 3vw, 2rem);
+  }
+  .retro-card.banner {
+    background: linear-gradient(
+      var(--sky) calc(100% - 20px),
+      #4a9664 0,
+      #4a9664 calc(100% - 14px),
+      #78bf60 0
+    );
+    image-rendering: pixelated;
+    padding: 3rem 30% 3.5rem 5%;
+  }
+  .banner .pixel {
+    background: var(--gold-xp);
+    color: #19223c;
+    padding: 0.5rem;
+    display: inline-block;
+  }
+  @media (width < 40rem) {
+    .retro-card.banner {
+      padding: 1.25rem 1rem 6.5rem;
+    }
+  }
+}

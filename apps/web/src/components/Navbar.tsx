@@ -1,3 +1,4 @@
+import RetroButton from './RetroButton';
 export type TabId = 'explore' | 'map' | 'eats' | 'profile' | 'admin';
 export type UserRole = 'student' | 'moderator';
 
@@ -17,6 +18,8 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 interface NavbarProps {
+  night: boolean;
+  onToggleTheme: () => void;
   appName: string;
   activeTab: TabId;
   role: UserRole;
@@ -103,6 +106,8 @@ function TabIcon({ id }: { id: TabId }) {
 }
 
 export default function Navbar({
+  night,
+  onToggleTheme,
   appName,
   activeTab,
   role,
@@ -113,25 +118,23 @@ export default function Navbar({
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-3 sm:px-6">
+      <header className="sticky top-0 z-30 border-b-4 border-edge bg-card">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-3 sm:px-6">
           <a
             href="/explore"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/explore');
             }}
-            className="flex min-w-0 items-center gap-2 text-slate-900"
+            className="flex min-w-0 items-center gap-2 text-ink"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
-              CQ
-            </span>
-            <h1 className="truncate text-base font-semibold tracking-tight sm:text-lg">
-              {appName}
+            <h1 className="pixel text-[10px] sm:text-sm">
+              <span className="sr-only">{appName}</span>
+              <span aria-hidden="true">CampusQuest</span>
             </h1>
           </a>
 
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
             {visibleItems.map((item) => {
               const isActive = activeTab === item.id;
               return (
@@ -143,11 +146,7 @@ export default function Navbar({
                     e.preventDefault();
                     onNavigate(item.path);
                   }}
-                  className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-indigo-50 text-indigo-700'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                  }`}
+                  className="tab flex items-center gap-2 px-2 py-3 text-sm"
                 >
                   <TabIcon id={item.id} />
                   <span>{item.label}</span>
@@ -156,40 +155,38 @@ export default function Navbar({
             })}
           </nav>
 
-          <div
-            className="flex shrink-0 items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs"
-            role="group"
-            aria-label="Active role preview"
-          >
-            <button
-              type="button"
-              onClick={() => onRoleChange('student')}
-              className={`rounded-md px-2 py-1 font-medium transition-colors ${
-                role === 'student'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800'
-              }`}
+          <div className="flex items-center gap-4">
+            <div
+              className="flex border-2 border-edge text-xs"
+              role="group"
+              aria-label="Active role preview"
             >
-              Student
-            </button>
-            <button
-              type="button"
-              onClick={() => onRoleChange('moderator')}
-              className={`rounded-md px-2 py-1 font-medium transition-colors ${
-                role === 'moderator'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800'
-              }`}
+              {(['student', 'moderator'] as const).map((value) => (
+                <button
+                  key={value}
+                  className="tab px-2 py-2"
+                  aria-pressed={role === value}
+                  onClick={() => onRoleChange(value)}
+                >
+                  {value === 'student' ? 'Student' : 'Mod'}
+                </button>
+              ))}
+            </div>
+            <RetroButton
+              variant="warning"
+              aria-pressed={night}
+              aria-label="Night mode"
+              onClick={onToggleTheme}
             >
-              Mod
-            </button>
+              {night ? 'Day' : 'Night'}
+            </RetroButton>
           </div>
         </div>
       </header>
 
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t-4 border-edge bg-card lg:hidden"
       >
         <div
           className={`mx-auto grid max-w-md ${
@@ -207,9 +204,7 @@ export default function Navbar({
                   e.preventDefault();
                   onNavigate(item.path);
                 }}
-                className={`flex min-w-0 flex-col items-center justify-center gap-0.5 px-1 py-2 text-[11px] font-medium transition-colors ${
-                  isActive ? 'text-indigo-600' : 'text-slate-500 hover:text-slate-900'
-                }`}
+                className="tab flex flex-col items-center gap-1 py-3 text-[11px]"
               >
                 <TabIcon id={item.id} />
                 <span className="truncate">{item.label}</span>
