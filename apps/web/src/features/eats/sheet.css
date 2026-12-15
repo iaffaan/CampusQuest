@@ -1,0 +1,36 @@
+body:has(.place-sheet[open]) {
+  overflow: hidden;
+}
+.place-sheet {
+  margin: 0 0 0 auto;
+  width: min(100%, 28rem);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  background: var(--card);
+  color: var(--ink);
+  overscroll-behavior: contain;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  border-left: 3px solid var(--pixel);
+}
+.place-sheet::backdrop {
+  background: rgb(10 14 35 / 65%);
+}
+.place-sheet h3 {
+  margin: 1.5rem 0 0.6rem;
+  border-bottom: 2px solid var(--pixel);
+  padding-bottom: 0.5rem;
+  font-size: 0.8rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .place-sheet[open] {
+    animation: slide-place 0.2s ease-out;
+  }
+}
+@keyframes slide-place {
+  from {
+    transform: translateX(100%);
+  }
+}
