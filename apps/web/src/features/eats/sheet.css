@@ -1,0 +1,25 @@
+body:has(.place-sheet[open]) {
+  overflow: hidden;
+}
+.place-sheet h3 {
+  margin: 1.25rem 0 0.5rem;
+  border-top: 2px dashed var(--shadow);
+  padding-top: 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .place-sheet {
+    transition:
+      translate 0.22s ease,
+      display 0.22s allow-discrete,
+      overlay 0.22s allow-discrete;
+    translate: 100% 0;
+  }
+  .place-sheet[open] {
+    translate: 0;
+  }
+  @starting-style {
+    .place-sheet[open] {
+      translate: 100% 0;
+    }
+  }
+}

@@ -1,30 +1,30 @@
-import samosa from '../../../../../assets/sprites/jhalwa-samosa.png';
+import { useState } from 'react';
+import { mockPlaces, type Place } from '../../lib/mockPlaces';
+import PlaceCard from './PlaceCard';
+import PlaceDetailSheet from './PlaceDetailSheet';
 import maggi from '../../../../../assets/sprites/maggi-bowl.png';
-import canteen from '../../../../../assets/sprites/night-canteen.png';
-import CampusBanner from '../../components/CampusBanner';
-import RetroCard from '../../components/RetroCard';
 
 export default function EatsPage() {
+  const [selected, setSelected] = useState<Place | null>(null);
   return (
     <section>
-      <CampusBanner icon={maggi} title="Campus & Jhalwa Eats">
-        Grab a quick samosa between lectures or meet friends for chai after class.
-      </CampusBanner>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <RetroCard as="article">
-          <div className="mb-4 flex items-center justify-between gap-2">
-            <img className="sprite w-14" src={canteen} alt="" />
-            <span className="badge text-open-green">Open late</span>
-          </div>
-          <h3>Night Canteen</h3>
-          <p className="mt-2 text-muted">On campus, for those late-night Maggi runs.</p>
-        </RetroCard>
-        <RetroCard as="article">
-          <img className="sprite mb-4 w-14" src={samosa} alt="" />
-          <h3>Jhalwa Food Lane</h3>
-          <p className="mt-2 text-muted">Budget snacks about five minutes away on foot.</p>
-        </RetroCard>
-      </div>
+      <header className="mb-6 flex items-center gap-4 border-b-4 border-pixel pb-4">
+        <img src={maggi} alt="" className="sprite w-16 sm:w-24" />
+        <div>
+          <h2 className="sm:text-xl">Campus &amp; Jhalwa Eats</h2>
+          <p className="mt-2 text-muted">
+            Food &amp; essentials · {mockPlaces.length} places · Sample availability
+          </p>
+        </div>
+      </header>
+      <ul className="grid gap-5 pb-8 md:grid-cols-2">
+        {mockPlaces.map((place) => (
+          <li key={place.slug}>
+            <PlaceCard place={place} onSelect={() => setSelected(place)} />
+          </li>
+        ))}
+      </ul>
+      {selected && <PlaceDetailSheet place={selected} onDismiss={() => setSelected(null)} />}
     </section>
   );
 }
